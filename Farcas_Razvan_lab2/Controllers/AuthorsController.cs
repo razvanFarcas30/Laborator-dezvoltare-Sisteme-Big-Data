@@ -33,8 +33,10 @@ namespace Farcas_Razvan_lab2.Controllers
                 return NotFound();
             }
 
-            var author = await _context.Author
+            var author = await _context.Author 
+                .Include(a => a.Books)        
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (author == null)
             {
                 return NotFound();

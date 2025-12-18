@@ -24,6 +24,35 @@
         </dd>
     </dl>
 </div>
+
+<div>
+    <hr /> <h4>Books by this Author</h4>
+    
+    @if (Model.Books != null && Model.Books.Count > 0)
+    {
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Title</th>
+                <th>Price</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var item in Model.Books)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Price</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No books found for this author.</p>
+    }
+</div>
 <div>
     <a asp-action="Edit" asp-route-id="@Model?.ID">Edit</a> |
     <a asp-action="Index">Back to List</a>

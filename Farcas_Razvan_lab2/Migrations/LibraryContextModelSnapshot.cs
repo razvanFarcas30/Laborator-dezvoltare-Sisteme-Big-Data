@@ -113,6 +113,9 @@ namespace Farcas_Razvan_lab2.Migrations
                     b.Property<int?>("CustomerID")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime>("OrderDate")
+                        .HasColumnType("TEXT");
+
                     b.HasKey("OrderID");
 
                     b.HasIndex("BookID");
