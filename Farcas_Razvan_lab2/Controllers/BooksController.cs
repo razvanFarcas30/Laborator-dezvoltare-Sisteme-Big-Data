@@ -52,7 +52,13 @@ namespace Farcas_Razvan_lab2.Controllers
         public IActionResult Create()
         {
             ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "Name");
-            ViewData["AuthorID"] = new SelectList(_context.Set<Author>(), "ID", "LastName");
+            var authorList = _context.Author.Select(x => new 
+            { 
+                x.ID, 
+                FullName = x.FirstName + " " + x.LastName 
+            });
+            
+            ViewData["AuthorID"] = new SelectList(authorList, "ID", "FullName");
             
             return View();
         }
@@ -89,7 +95,13 @@ namespace Farcas_Razvan_lab2.Controllers
                 return NotFound();
             }
             ViewData["GenreID"] = new SelectList(_context.Set<Genre>(), "ID", "Name", book.GenreID);
-            ViewData["AuthorID"] = new SelectList(_context.Set<Author>(), "ID", "LastName", book.AuthorID);
+            var authorList = _context.Author.Select(x => new 
+            { 
+                x.ID, 
+                FullName = x.FirstName + " " + x.LastName 
+            });
+
+            ViewData["AuthorID"] = new SelectList(authorList, "ID", "FullName", book.AuthorID);
 
             return View(book);
         }
